@@ -7,8 +7,8 @@
 #Ubisoft Connect|https://ubi.li/4vxt9
 #Keepass|https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.53.1/KeePass-2.53.1-Setup.exe/download?use_mirror=versaweb&amp=&use_mirror=versaweb&r=%22
 #Spotify|https://download.scdn.co/SpotifySetup.exe
-Visual Studio code|https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user
-Visual Studio 2022|https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=community&channel=Release&version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.ManagedDesktop&add=Microsoft.VisualStudio.Workload.Azure&add=Microsoft.VisualStudio.Workload.NetWeb&includeRecommended=true&cid=2030:c7a440c9fa524397991e551685391c4f
+#VisualStudioCode|https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user
+#VisualStudio2022|https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=community&channel=Release&version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.ManagedDesktop&add=Microsoft.VisualStudio.Workload.Azure&add=Microsoft.VisualStudio.Workload.NetWeb&includeRecommended=true&cid=2030:c7a440c9fa524397991e551685391c4f
 Notepad++|https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.5.3/npp.8.5.3.Installer.x64.exe
-Unity|https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup.exe
-Adobe Reader|https://get.adobe.com/reader/download?os=Windows+10&name=Reader+DC+2023.001.20174+English+Windows%2864Bit%29&lang=en&nativeOs=Windows+10&accepted=&declined=goc&preInstalled=mss%2Cmsc&site=landing
+#Unity|https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup.exe
+AdobeReader|blob:https://get.adobe.com/7098d517-cd0f-4df5-a6c7-4e90d6205fcc

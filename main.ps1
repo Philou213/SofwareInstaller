@@ -5,8 +5,8 @@ $INSTALLER_LOCATION = "$CURRENT_USER_DOWNLOAD_FOLDER\installer"
 # Set file for list of softwares
 $LIST_SOFTWARES_FILE = "listSoftwares.txt"
 
-function installSoftware {
-  
+function download {
+
   # Set parameter
   param(
     [string]$software
@@ -23,30 +23,42 @@ function installSoftware {
   #Set extension
   $extension = [System.IO.Path]::GetExtension($url)
   if ([string]::IsNullOrWhiteSpace($extension)) {
-    $installerLocation = "$INSTALLER_LOCATION$DEFAULT_EXTENSION"
+    $installerLocation = "$INSTALLER_LOCATION$name$DEFAULT_EXTENSION"
   } 
   else {
-    $installerLocation = "$INSTALLER_LOCATION$extension"
+    $installerLocation = "$INSTALLER_LOCATION$name$extension"
   }
   
   # Download the file to the output path
-  Write-Output "Downloading $installerLocation..."
+  Write-Output "Downloading $name..."
   (New-Object System.Net.WebClient).DownloadFile($url, $installerLocation)
-
-  # Run the installer
-  Write-Output "Running Installation..."
-  #$installerProcess = Start-Process -FilePath $installerLocation -PassThru
-  
-  # Wait for the installer process to exit
-  Write-Output "Waiting for the installer..."
-  #$installerProcess | Wait-Process
-  
-  # Delete the installer
-  Write-Output "Deleting Installer"
-  #Remove-Item -Path $installerLocation -Force
   
   # Separate download
   Write-Output "#########################################################################################"
+}
+
+function install{
+
+  $files = Get-ChildItem -Path $CURRENT_USER_DOWNLOAD_FOLDER -File
+  
+  foreach($file in $files) {
+	$fileLocation = "$CURRENT_USER_DOWNLOAD_FOLDER\$file"
+    # Run the installer
+    Write-Output "Running $CURRENT_USER_DOWNLOAD_FOLDER$file..."
+    $installerProcess = Start-Process -FilePath $fileLocation -PassThru
+  
+    # Wait for the installer process to exit
+    Write-Output "Waiting for the installer..."
+    $installerProcess | Wait-Process
+  
+    # Delete the installer
+    Write-Output "Deleting Installer"
+    Remove-Item -Path $fileLocation -Force
+  
+    # Separate download
+    Write-Output "#########################################################################################"
+  }
+
 }
 
 function main {
@@ -54,8 +66,9 @@ function main {
   # Get all softwares to install
   $listSoftwares = Get-Content $LIST_SOFTWARES_FILE | Where-Object { $_ -notmatch '^#' -and $_ -notmatch '^\s*$' }
   foreach ($software in $listSoftwares) {
-    installSoftware -software $software
+    download -software $software
   }
+  install
   
   # End the script
   Write-Output "Script completed."| Write-Host -ForegroundColor Yellow
