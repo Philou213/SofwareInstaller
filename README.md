@@ -1,6 +1,6 @@
 # windowsInstaller
 
-
+https://github.com/matstocks/NinjaRMMScripts/blob/main/Installsoftware.ps1
 
 ## Getting started
 
