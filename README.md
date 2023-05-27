@@ -1,4 +1,4 @@
-# SoftwaresInstaller
+# SoftwareInstaller
 
 # Description
 This project consists of a script that downloads, executes and deletes installer for software.
