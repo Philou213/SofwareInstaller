@@ -35,7 +35,7 @@ function installSoftware {
 
   # Run the installer
   Write-Output "Running Installation..."
-  $installerProcess = Start-Process -FilePath $installerLocation -ArgumentList '/S' -PassThru
+  $installerProcess = Start-Process -FilePath $installerLocation -PassThru
   
   # Wait for the installer process to exit
   Write-Output "Waiting for the installer..."
@@ -51,17 +51,14 @@ function installSoftware {
 
 function main {
 
-  # Start a timer
-  $start_time = Get-Date
-  
   # Get all softwares to install
-  $listSoftwares = Get-Content $LIST_SOFTWARES_FILE
+  $listSoftwares = Get-Content $LIST_SOFTWARES_FILE | Where-Object { $_ -notmatch '^#' -and $_ -notmatch '^\s*$' }
   foreach ($software in $listSoftwares) {
-	installSoftware -software $software
+    installSoftware -software $software
   }
   
-  # End the timer and output the total time taken
-  Write-Output "Script completed. Total time taken: $((Get-Date).Subtract($start_time).Seconds) second(s)" | Write-Host -ForegroundColor Yellow
+  # End the script
+  Write-Output "Script completed."| Write-Host -ForegroundColor Yellow
   Write-Output "#########################################################################################"
 }
 
