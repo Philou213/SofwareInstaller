@@ -1,21 +1,31 @@
-function installsoftware {
+# Set location for installers
+$CURRENT_USER_DOWNLOAD_FOLDER = [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile) + "\Downloads"
+$INSTALLER_LOCATION = "$CURRENT_USER_DOWNLOAD_FOLDER\installer.exe"
+# Set file for list of softwares
+$LIST_SOFTWARES_FILE = "listSoftwares.txt"
 
+function installSoftware {
+  
+  # Set parameter
+  param(
+    [string]$software
+  )
+  
   # Set the variables here
-  $url = 'https://files.teamspeak-services.com/releases/client/3.5.6/TeamSpeak3-Client-win64-3.5.6.exe'
-  $path = "c:\Users\phils\Downloads"
-  $installer_location = "c:\Users\phils\Downloads\installer.exe"
-  $log_date = Get-Date -Format "MM-dd-yyyy-HHmmss"
+  $softwareParts = $software.Split("|")
+  $name = $softwareParts[0]
+  $url = $softwareParts[1]
 
-  # Start a timer
-  $start_time = Get-Date
-
+  # Write title
+  Write-Output $name.ToUpper() | Write-Host -ForegroundColor Green
+  
   # Download the file to the output path
-  Write-Output "Downloading package..."
-  (New-Object System.Net.WebClient).DownloadFile($url, $installer_location)
+  Write-Output "Downloading $name..."
+  (New-Object System.Net.WebClient).DownloadFile($url, $INSTALLER_LOCATION)
 
   # Run the installer
   Write-Output "Running Installation..."
-  $installerProcess = Start-Process -FilePath $installer_location -ArgumentList '/S' -PassThru
+  $installerProcess = Start-Process -FilePath $INSTALLER_LOCATION -ArgumentList '/S' -PassThru
   
   # Wait for the installer process to exit
   Write-Output "Waiting for the installer..."
@@ -23,12 +33,29 @@ function installsoftware {
   
   # Delete the installer
   Write-Output "Deleting Installer"
-  Remove-Item -Path $installer_location -Force
-
-  # End the timer and output the total time taken
-  Write-Output "Script completed. Total time taken: $((Get-Date).Subtract($start_time).Seconds) second(s)"
+  Remove-Item -Path $INSTALLER_LOCATION -Force
+  
+  # Separate download
   Write-Output "#########################################################################################"
-
 }
 
-installsoftware
+function main {
+
+  # Start a timer
+  $start_time = Get-Date
+  
+  # Get all softwares to install
+  $listSoftwares = Get-Content $LIST_SOFTWARES_FILE
+  foreach ($software in $listSoftwares) {
+	installSoftware -software $software
+  }
+  
+  # End the timer and output the total time taken
+  Write-Output "Script completed. Total time taken: $((Get-Date).Subtract($start_time).Seconds) second(s)" | Write-Host -ForegroundColor Yellow
+  Write-Output "#########################################################################################"
+}
+
+# Execute Script
+main
+
+
