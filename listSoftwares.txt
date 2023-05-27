@@ -13,5 +13,6 @@ Notepad++|https://github.com/notepad-plus-plus/notepad-plus-plus/releases/downlo
 Unity|https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup.exe
 GIMP|https://download.gimp.org/gimp/v2.10/windows/gimp-2.10.34-setup.exe
 Audacity|https://github.com/audacity/audacity/releases/download/Audacity-3.3.2/audacity-win-3.3.2-x64.exe
+Antidote|https://antidote.app/connecteur/connectix11/win
 
 #NOT_FUNCTIONNAL AdobeReader|https://get.adobe.com/reader/download?os=Windows+10&name=Reader+DC+2023.001.20174+English+Windows%2864Bit%29&lang=en&nativeOs=Windows+10&accepted=&declined=mss%2Cgoc&preInstalled=&site=otherversions
