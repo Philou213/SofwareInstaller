@@ -1,6 +1,7 @@
 # Set location for installers
 $CURRENT_USER_DOWNLOAD_FOLDER = [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile) + "\Downloads"
-$INSTALLER_LOCATION = "$CURRENT_USER_DOWNLOAD_FOLDER\installer.exe"
+$DEFAULT_EXTENSION = ".exe"
+$INSTALLER_LOCATION = "$CURRENT_USER_DOWNLOAD_FOLDER\installer"
 # Set file for list of softwares
 $LIST_SOFTWARES_FILE = "listSoftwares.txt"
 
@@ -19,13 +20,22 @@ function installSoftware {
   # Write title
   Write-Output $name.ToUpper() | Write-Host -ForegroundColor Green
   
+  #Set extension
+  $extension = [System.IO.Path]::GetExtension($url)
+  if ([string]::IsNullOrWhiteSpace($extension)) {
+    $installerLocation = "$INSTALLER_LOCATION$DEFAULT_EXTENSION"
+  } 
+  else {
+    $installerLocation = "$INSTALLER_LOCATION$extension"
+  }
+  
   # Download the file to the output path
-  Write-Output "Downloading $name..."
-  (New-Object System.Net.WebClient).DownloadFile($url, $INSTALLER_LOCATION)
+  Write-Output "Downloading $installerLocation..."
+  (New-Object System.Net.WebClient).DownloadFile($url, $installerLocation)
 
   # Run the installer
   Write-Output "Running Installation..."
-  $installerProcess = Start-Process -FilePath $INSTALLER_LOCATION -ArgumentList '/S' -PassThru
+  $installerProcess = Start-Process -FilePath $installerLocation -ArgumentList '/S' -PassThru
   
   # Wait for the installer process to exit
   Write-Output "Waiting for the installer..."
@@ -33,7 +43,7 @@ function installSoftware {
   
   # Delete the installer
   Write-Output "Deleting Installer"
-  Remove-Item -Path $INSTALLER_LOCATION -Force
+  Remove-Item -Path $installerLocation -Force
   
   # Separate download
   Write-Output "#########################################################################################"
