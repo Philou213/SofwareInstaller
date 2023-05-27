@@ -4,8 +4,8 @@
 #Discord|https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x86
 #Steam|https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
 #Epic|https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
-Ubisoft Connect|https://ubi.li/4vxt9
-Keepass|https://sourceforge.net/projects/keepass/files/latest/download
+#Ubisoft Connect|https://ubi.li/4vxt9
+#Keepass|https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.53.1/KeePass-2.53.1-Setup.exe/download?use_mirror=versaweb&amp=&use_mirror=versaweb&r=%22
 #Spotify|https://download.scdn.co/SpotifySetup.exe
 Visual Studio code|https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user
 Visual Studio 2022|https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=community&channel=Release&version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.ManagedDesktop&add=Microsoft.VisualStudio.Workload.Azure&add=Microsoft.VisualStudio.Workload.NetWeb&includeRecommended=true&cid=2030:c7a440c9fa524397991e551685391c4f

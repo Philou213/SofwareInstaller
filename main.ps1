@@ -35,15 +35,15 @@ function installSoftware {
 
   # Run the installer
   Write-Output "Running Installation..."
-  $installerProcess = Start-Process -FilePath $installerLocation -PassThru
+  #$installerProcess = Start-Process -FilePath $installerLocation -PassThru
   
   # Wait for the installer process to exit
   Write-Output "Waiting for the installer..."
-  $installerProcess | Wait-Process
+  #$installerProcess | Wait-Process
   
   # Delete the installer
   Write-Output "Deleting Installer"
-  Remove-Item -Path $installerLocation -Force
+  #Remove-Item -Path $installerLocation -Force
   
   # Separate download
   Write-Output "#########################################################################################"
