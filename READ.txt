@@ -1,6 +1,0 @@
-Before you run the script, make sure that you can execute powershell script. For that, do this :
-
-- Open a powershell window
-- Run this : "Set-ExecutionPolicy RemoteSigned -Scope CurrentUser"
-
-It should work now !

@@ -23,7 +23,7 @@ function download {
   # Write title
   Write-Output $name.ToUpper() | Write-Host -ForegroundColor Green
   
-  #Set extension
+  #Set extension to the end of URL or at .exe
   $extension = [System.IO.Path]::GetExtension($url)
   if ([string]::IsNullOrWhiteSpace($extension)) {
     $installerLocation = "$INSTALLER_LOCATION$name$DEFAULT_EXTENSION"
@@ -42,13 +42,15 @@ function download {
 
 function install{
 
+  # Get all installers
   $installersList = Get-ChildItem -Path $INSTALLER_FOLDER_LOCATION -File
   
+  # Get each installer
   foreach($installer in $installersList) {
-	$installerLocation = "$INSTALLER_FOLDER_LOCATION\$installer"
+	  $installerLocation = "$INSTALLER_FOLDER_LOCATION\$installer"
 	
     # Run the installer
-	$installerName = $installer.Name.Replace("installer", "").Replace(".exe", "")
+	  $installerName = $installer.Name.Replace("installer", "").Replace(".exe", "")
     Write-Output $installerName.ToUpper() | Write-Host -ForegroundColor Green
     $installerProcess = Start-Process -FilePath $installerLocation -PassThru
   
@@ -56,7 +58,7 @@ function install{
     Write-Output "Waiting for the installer..."
     $installerProcess | Wait-Process
   
-    # Separate download
+    # Separate install
     Write-Output "#########################################################################################"
   }
 
@@ -70,7 +72,6 @@ function main {
   # Create a temporary folder
   Write-Output "Creating the temporary folder" | Write-Host -ForegroundColor Blue
   New-Item -Path $INSTALLER_FOLDER_LOCATION -ItemType Directory | Out-Null
-  
   
   # Download all installers
   Write-Output "-----------------------------------------------------------------------------------------"
