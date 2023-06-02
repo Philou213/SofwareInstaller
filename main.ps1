@@ -1,7 +1,10 @@
+$DEFAULT_EXTENSION = ".exe"
+$INSTALLER_FOLDER_NAME = "installers"
+$INSTALLER_NAME = "installer"
 # Set location for installers
 $CURRENT_USER_DOWNLOAD_FOLDER = [Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile) + "\Downloads"
-$DEFAULT_EXTENSION = ".exe"
-$INSTALLER_LOCATION = "$CURRENT_USER_DOWNLOAD_FOLDER\installer"
+$INSTALLER_FOLDER_LOCATION = "$CURRENT_USER_DOWNLOAD_FOLDER\$INSTALLER_FOLDER_NAME"
+$INSTALLER_LOCATION = "$INSTALLER_FOLDER_LOCATION\$INSTALLER_NAME"
 # Set file for list of softwares
 $LIST_SOFTWARES_FILE = "listSoftwares.txt"
 
@@ -39,21 +42,19 @@ function download {
 
 function install{
 
-  $files = Get-ChildItem -Path $CURRENT_USER_DOWNLOAD_FOLDER -File
+  $installersList = Get-ChildItem -Path $INSTALLER_FOLDER_LOCATION -File
   
-  foreach($file in $files) {
-	$fileLocation = "$CURRENT_USER_DOWNLOAD_FOLDER\$file"
+  foreach($installer in $installersList) {
+	$installerLocation = "$INSTALLER_FOLDER_LOCATION\$installer"
+	
     # Run the installer
-    Write-Output "Running $CURRENT_USER_DOWNLOAD_FOLDER$file..."
-    $installerProcess = Start-Process -FilePath $fileLocation -PassThru
+	$installerName = $installer.Name.Replace("installer", "").Replace(".exe", "")
+    Write-Output $installerName.ToUpper() | Write-Host -ForegroundColor Green
+    $installerProcess = Start-Process -FilePath $installerLocation -PassThru
   
     # Wait for the installer process to exit
     Write-Output "Waiting for the installer..."
     $installerProcess | Wait-Process
-  
-    # Delete the installer
-    Write-Output "Deleting Installer"
-    Remove-Item -Path $fileLocation -Force
   
     # Separate download
     Write-Output "#########################################################################################"
@@ -65,14 +66,36 @@ function main {
 
   # Get all softwares to install
   $listSoftwares = Get-Content $LIST_SOFTWARES_FILE | Where-Object { $_ -notmatch '^#' -and $_ -notmatch '^\s*$' }
+  
+  # Create a temporary folder
+  Write-Output "Creating the temporary folder" | Write-Host -ForegroundColor Blue
+  New-Item -Path $INSTALLER_FOLDER_LOCATION -ItemType Directory | Out-Null
+  
+  
+  # Download all installers
+  Write-Output "-----------------------------------------------------------------------------------------"
+  Write-Output "DOWNLOAD" | Write-Host -ForegroundColor Magenta
+  Write-Output "-----------------------------------------------------------------------------------------"
   foreach ($software in $listSoftwares) {
     download -software $software
   }
+  
+  # Execute all installers
+  Write-Output "-----------------------------------------------------------------------------------------"
+  Write-Output "INSTALL" | Write-Host -ForegroundColor Magenta
+  Write-Output "-----------------------------------------------------------------------------------------"
   install
+  
+  # Delete the temporary folder
+  Write-Output "-----------------------------------------------------------------------------------------"
+  Write-Output "Deleting the temporary folder" | Write-Host -ForegroundColor Blue
+  Get-ChildItem -Path $INSTALLER_FOLDER_LOCATION -Include *.* -File -Recurse | foreach { $_.Delete()}
+  Remove-Item -Path $INSTALLER_FOLDER_LOCATION
+  Write-Output "-----------------------------------------------------------------------------------------"
   
   # End the script
   Write-Output "Script completed."| Write-Host -ForegroundColor Yellow
-  Write-Output "#########################################################################################"
+  Write-Output "-----------------------------------------------------------------------------------------"
 }
 
 # Execute Script

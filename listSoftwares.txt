@@ -1,18 +1,18 @@
 #Lines starting by the character '#' will not be read
 
 Firefox|https://download.mozilla.org/?product=firefox-stub&os=win&lang=en-CA&attribution_code=c291cmNlPXd3dy5nb29nbGUuY29tJm1lZGl1bT1yZWZlcnJhbCZjYW1wYWlnbj0obm90IHNldCkmY29udGVudD0obm90IHNldCkmZXhwZXJpbWVudD0obm90IHNldCkmdmFyaWF0aW9uPShub3Qgc2V0KSZ1YT1maXJlZm94JmNsaWVudF9pZD0obm90IHNldCkmc2Vzc2lvbl9pZD0obm90IHNldCkmZGxzb3VyY2U9bW96b3Jn&attribution_sig=b2f5dc1c8fc3f2e0d7f7d42f846bd0100addc8be47dcd49b026416a468f4b487
-Discord|https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x86
-Steam|https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
-Epic|https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
-Ubisoft Connect|https://ubi.li/4vxt9
+#Discord|https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=win&arch=x86
+#Steam|https://cdn.cloudflare.steamstatic.com/client/installer/SteamSetup.exe
+#Epic|https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncherInstaller.msi
+#Ubisoft Connect|https://ubi.li/4vxt9
 Keepass|https://sourceforge.net/projects/keepass/files/KeePass%202.x/2.53.1/KeePass-2.53.1-Setup.exe/download?use_mirror=versaweb&amp=&use_mirror=versaweb&r=%22
-Spotify|https://download.scdn.co/SpotifySetup.exe
-VisualStudioCode|https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user
-VisualStudio2022|https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=community&channel=Release&version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.ManagedDesktop&add=Microsoft.VisualStudio.Workload.Azure&add=Microsoft.VisualStudio.Workload.NetWeb&includeRecommended=true&cid=2030:c7a440c9fa524397991e551685391c4f
-Notepad++|https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.5.3/npp.8.5.3.Installer.x64.exe
-Unity|https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup.exe
-GIMP|https://download.gimp.org/gimp/v2.10/windows/gimp-2.10.34-setup.exe
-Audacity|https://github.com/audacity/audacity/releases/download/Audacity-3.3.2/audacity-win-3.3.2-x64.exe
-Antidote|https://antidote.app/connecteur/connectix11/win
+#Spotify|https://download.scdn.co/SpotifySetup.exe
+#VisualStudioCode|https://code.visualstudio.com/sha/download?build=stable&os=win32-x64-user
+#VisualStudio2022|https://c2rsetup.officeapps.live.com/c2r/downloadVS.aspx?sku=community&channel=Release&version=VS2022&source=VSLandingPage&add=Microsoft.VisualStudio.Workload.ManagedDesktop&add=Microsoft.VisualStudio.Workload.Azure&add=Microsoft.VisualStudio.Workload.NetWeb&includeRecommended=true&cid=2030:c7a440c9fa524397991e551685391c4f
+#Notepad++|https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.5.3/npp.8.5.3.Installer.x64.exe
+#Unity|https://public-cdn.cloud.unity3d.com/hub/prod/UnityHubSetup.exe
+#GIMP|https://download.gimp.org/gimp/v2.10/windows/gimp-2.10.34-setup.exe
+#Audacity|https://github.com/audacity/audacity/releases/download/Audacity-3.3.2/audacity-win-3.3.2-x64.exe
+#Antidote|https://antidote.app/connecteur/connectix11/win
 
 #NOT_FUNCTIONNAL AdobeReader|https://get.adobe.com/reader/download?os=Windows+10&name=Reader+DC+2023.001.20174+English+Windows%2864Bit%29&lang=en&nativeOs=Windows+10&accepted=&declined=mss%2Cgoc&preInstalled=&site=otherversions
